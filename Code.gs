@@ -40,7 +40,8 @@ function doGet(e) {
   const callback = String(p.callback || '');
   let result;
   try {
-    authorize_(p.pin);
+    const action = String(p.action || 'getData');
+    if (action !== 'getData') authorize_(p.pin);
     result = route_(p);
   } catch (err) {
     result = { ok: false, error: String(err && err.message || err) };
